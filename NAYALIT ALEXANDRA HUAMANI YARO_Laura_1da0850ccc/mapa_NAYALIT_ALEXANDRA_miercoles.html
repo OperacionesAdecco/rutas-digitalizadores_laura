@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2b165eb2cd3bc5a4d5f55739ec26ab15 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <style>
+            .leaflet-control-attribution {
+                display: block !important;
+            }
+            </style>
+            
+    
+    <script>
+    (function() {
+        var userMarker = null;
+        var userCircle = null;
+        var firstCenter = true;
+
+        function addOrUpdateUserLocation(lat, lng, accuracy) {
+            var latlng = [lat, lng];
+
+            if (!userMarker) {
+                userMarker = L.marker(latlng, {
+                    title: "Ubicación actual del digitalizador"
+                }).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+
+                userMarker.bindPopup("📍 Ubicación actual del digitalizador");
+            } else {
+                userMarker.setLatLng(latlng);
+            }
+
+            if (!userCircle) {
+                userCircle = L.circle(latlng, {
+                    radius: accuracy || 30,
+                    color: "#ee1c25",
+                    fillColor: "#ee1c25",
+                    fillOpacity: 0.18,
+                    weight: 2
+                }).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+            } else {
+                userCircle.setLatLng(latlng);
+                userCircle.setRadius(accuracy || 30);
+            }
+
+            if (firstCenter) {
+                map_2b165eb2cd3bc5a4d5f55739ec26ab15.setView(latlng, 15);
+                firstCenter = false;
+            }
+        }
+
+        window.addEventListener("message", function(event) {
+            if (!event.data || event.data.tipo !== "actualizar-ubicacion") return;
+
+            addOrUpdateUserLocation(
+                event.data.lat,
+                event.data.lon,
+                event.data.accuracy
+            );
+        });
+    })();
+    </script>
+    
+    
+            <div style="
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 9999;
+                background: white;
+                padding: 10px 14px;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+                font-family: Arial, sans-serif;
+                font-size: 13px;
+                line-height: 1.45;
+            ">
+                <b>Ruta del día</b><br>
+                Fecha: 02/12/2026<br>
+                Clientes: 30<br>
+                <span style="
+                    display:inline-block;
+                    margin-top:4px;
+                    color:#2563eb;
+                    font-weight:700;
+                ">
+                    📍 Activar ubicación GPS
+                </span>
+            </div>
+            
+    
+            <div class="folium-map" id="map_2b165eb2cd3bc5a4d5f55739ec26ab15" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2b165eb2cd3bc5a4d5f55739ec26ab15 = L.map(
+                "map_2b165eb2cd3bc5a4d5f55739ec26ab15",
+                {
+                    center: [-16.4004263, -71.5047463],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+
+            
+
+        
+    
+            var tile_layer_6de4b5464ef9a7158ed71fb60e872890 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6de4b5464ef9a7158ed71fb60e872890.addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var marker_8f54b6e7a4429d661ed9eaa3e0ba27f1 = L.marker(
+                [-16.4004263, -71.5047463],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_8732dfc34f6081a3ef427bf3035ec7f5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a4c870e6397a6aedc1aa9f742f8ac09f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_cb4466c5958422fee1d8836e9551db26 = $(`<div id="html_cb4466c5958422fee1d8836e9551db26" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             ADCO PUMA NICOLAS                         </div>                          <div><b>Código:</b> C001035259</div>                         <div><b>Dirección:</b> FERIA UMACHIRI URB. FERIA UMACHIRI PSTO. 3 Arequipa-Arequipa-Maríano Melgar</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 29364246</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4004263,-71.5047463"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4004263,-71.5047463&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C001035259"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_a4c870e6397a6aedc1aa9f742f8ac09f.setContent(html_cb4466c5958422fee1d8836e9551db26);
+            
+        
+
+        marker_8f54b6e7a4429d661ed9eaa3e0ba27f1.bindPopup(popup_a4c870e6397a6aedc1aa9f742f8ac09f)
+        ;
+
+        
+    
+    
+                marker_8f54b6e7a4429d661ed9eaa3e0ba27f1.setIcon(icon_8732dfc34f6081a3ef427bf3035ec7f5);
+            
+    
+            var marker_1a63acde60b6b02dc782a50817c3c5d0 = L.marker(
+                [-16.399548, -71.505528],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_d74cb34feee1b1051ce8799b46fa48fc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fc7fe0f608198af17367288915c6f8cf = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_46282e50d45410315bf404d4d692e6dc = $(`<div id="html_46282e50d45410315bf404d4d692e6dc" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             ANCALLA CHAVEZ CLOTILDE                         </div>                          <div><b>Código:</b> C004245625</div>                         <div><b>Dirección:</b> calle Rosaspata  301</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 40551094</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.399548,-71.505528"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.399548,-71.505528&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004245625"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_fc7fe0f608198af17367288915c6f8cf.setContent(html_46282e50d45410315bf404d4d692e6dc);
+            
+        
+
+        marker_1a63acde60b6b02dc782a50817c3c5d0.bindPopup(popup_fc7fe0f608198af17367288915c6f8cf)
+        ;
+
+        
+    
+    
+                marker_1a63acde60b6b02dc782a50817c3c5d0.setIcon(icon_d74cb34feee1b1051ce8799b46fa48fc);
+            
+    
+            var marker_7a58cb8dc08bf7d29cb1d1174d708118 = L.marker(
+                [-16.3994179, -71.51125],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_618ab9909863019c51e0a7b140f7cfc3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e7a556186777bc6ec4f7b259278a0927 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6d98781ed477a146b7fee881115b666b = $(`<div id="html_6d98781ed477a146b7fee881115b666b" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             CACERES VALDEZ DE FLORES CONSUELO TERESA                         </div>                          <div><b>Código:</b> C004097075</div>                         <div><b>Dirección:</b> Calle República 100</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 10617482</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.3994179,-71.51125"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.3994179,-71.51125&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004097075"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_e7a556186777bc6ec4f7b259278a0927.setContent(html_6d98781ed477a146b7fee881115b666b);
+            
+        
+
+        marker_7a58cb8dc08bf7d29cb1d1174d708118.bindPopup(popup_e7a556186777bc6ec4f7b259278a0927)
+        ;
+
+        
+    
+    
+                marker_7a58cb8dc08bf7d29cb1d1174d708118.setIcon(icon_618ab9909863019c51e0a7b140f7cfc3);
+            
+    
+            var marker_bbedb19f0a1a4308890d8ac5e5456734 = L.marker(
+                [-16.398891, -71.51712],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_a9ab85b98f78361eac2dbabfe49f2df9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_31b9794585f18b0ecd0f40159b69eb99 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9ff5e338c7b69c8037490bc5349ef66d = $(`<div id="html_9ff5e338c7b69c8037490bc5349ef66d" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             CAPIA PINTO WILLIAM ALAN                         </div>                          <div><b>Código:</b> C004252733</div>                         <div><b>Dirección:</b> Ca. Puno 848</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 44483186</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.398891,-71.51712"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.398891,-71.51712&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004252733"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_31b9794585f18b0ecd0f40159b69eb99.setContent(html_9ff5e338c7b69c8037490bc5349ef66d);
+            
+        
+
+        marker_bbedb19f0a1a4308890d8ac5e5456734.bindPopup(popup_31b9794585f18b0ecd0f40159b69eb99)
+        ;
+
+        
+    
+    
+                marker_bbedb19f0a1a4308890d8ac5e5456734.setIcon(icon_a9ab85b98f78361eac2dbabfe49f2df9);
+            
+    
+            var marker_3713c61d3cf6d9258921664826f76f45 = L.marker(
+                [-16.4015443, -71.5162033],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_b42437d7c1c21ca012285cd0ab21d5b8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_67c76c6ad0db3efd67dfb16909081046 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f042378abe04f0441fcc5135b8d47746 = $(`<div id="html_f042378abe04f0441fcc5135b8d47746" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             CARPIO ARROYO ELVIS BELTRA                         </div>                          <div><b>Código:</b> C001046610</div>                         <div><b>Dirección:</b> AV. AVE ELIAS AGUIRRE NS/N URB. FERIA ALTIPLANO Arequipa-Arequipa-Miraflores</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 29654530</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4015443,-71.5162033"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4015443,-71.5162033&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C001046610"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_67c76c6ad0db3efd67dfb16909081046.setContent(html_f042378abe04f0441fcc5135b8d47746);
+            
+        
+
+        marker_3713c61d3cf6d9258921664826f76f45.bindPopup(popup_67c76c6ad0db3efd67dfb16909081046)
+        ;
+
+        
+    
+    
+                marker_3713c61d3cf6d9258921664826f76f45.setIcon(icon_b42437d7c1c21ca012285cd0ab21d5b8);
+            
+    
+            var marker_b1cf3d1f71900aee391a0b00f294cca1 = L.marker(
+                [-16.4011583, -71.5159324],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_7022c31f93afde78f75f7ec1b6059f69 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bf3c82a2b2ea8c813f8cea32843e70d2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b051638c3368dea2a769650f941cdc65 = $(`<div id="html_b051638c3368dea2a769650f941cdc65" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             CHAMBILLA PARICANAZA DAISY VANNY                         </div>                          <div><b>Código:</b> C004100210</div>                         <div><b>Dirección:</b> Feria  Altiplano  Miraflores</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 47341528</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4011583,-71.5159324"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4011583,-71.5159324&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004100210"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_bf3c82a2b2ea8c813f8cea32843e70d2.setContent(html_b051638c3368dea2a769650f941cdc65);
+            
+        
+
+        marker_b1cf3d1f71900aee391a0b00f294cca1.bindPopup(popup_bf3c82a2b2ea8c813f8cea32843e70d2)
+        ;
+
+        
+    
+    
+                marker_b1cf3d1f71900aee391a0b00f294cca1.setIcon(icon_7022c31f93afde78f75f7ec1b6059f69);
+            
+    
+            var marker_ef5653f55b2ec3e90b734f1343a55d95 = L.marker(
+                [-16.399016, -71.516601],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_f8142ca279cfbc27d07c988325fefbe6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_546cc01c252285467a2858fa424f4372 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_12346a5f5159914ef12a6972584be1fa = $(`<div id="html_12346a5f5159914ef12a6972584be1fa" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             CJURO VERA NOHEMI ELIZABETH                         </div>                          <div><b>Código:</b> C004252357</div>                         <div><b>Dirección:</b> Teniente Palacios 309</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 46709222</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.399016,-71.516601"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.399016,-71.516601&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004252357"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_546cc01c252285467a2858fa424f4372.setContent(html_12346a5f5159914ef12a6972584be1fa);
+            
+        
+
+        marker_ef5653f55b2ec3e90b734f1343a55d95.bindPopup(popup_546cc01c252285467a2858fa424f4372)
+        ;
+
+        
+    
+    
+                marker_ef5653f55b2ec3e90b734f1343a55d95.setIcon(icon_f8142ca279cfbc27d07c988325fefbe6);
+            
+    
+            var marker_b358f8e6e24c0bdfc6e9279cd948dd00 = L.marker(
+                [-16.401735, -71.5151898],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_8d18970d3dced1a25bc281611cfed92b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_12615aecadc1af5ddfa3f45c6542e9a9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0c02a92970eca1ee9d06fc0bcea882af = $(`<div id="html_0c02a92970eca1ee9d06fc0bcea882af" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             CUPI APAZA LAURA YANELA                         </div>                          <div><b>Código:</b> C004060433</div>                         <div><b>Dirección:</b> Feria  altiplano  Pto  88 psje 19 Semanal</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 70823416</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.401735,-71.5151898"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.401735,-71.5151898&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004060433"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_12615aecadc1af5ddfa3f45c6542e9a9.setContent(html_0c02a92970eca1ee9d06fc0bcea882af);
+            
+        
+
+        marker_b358f8e6e24c0bdfc6e9279cd948dd00.bindPopup(popup_12615aecadc1af5ddfa3f45c6542e9a9)
+        ;
+
+        
+    
+    
+                marker_b358f8e6e24c0bdfc6e9279cd948dd00.setIcon(icon_8d18970d3dced1a25bc281611cfed92b);
+            
+    
+            var marker_a5bc64b0d179d6e18123fb14cde6175a = L.marker(
+                [-16.4017463, -71.514943],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_ad24b5ba40bab03afd8f30b1c097b19a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_71a5039ab03ae3af34c859d78537fdcb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c3bedfd54ab7859cad90cfb7302f3b8d = $(`<div id="html_c3bedfd54ab7859cad90cfb7302f3b8d" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             DISTRIBUCIONES MERCANTILES COPACABANA S.                         </div>                          <div><b>Código:</b> C004060439</div>                         <div><b>Dirección:</b> CAL.  ELIAS AGUIRRE  NRO. 311  INT. 23</div>                         <div><b>Tipo documento:</b> RUC</div>                         <div><b>Documento:</b> 20454270640</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4017463,-71.514943"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4017463,-71.514943&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004060439"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_71a5039ab03ae3af34c859d78537fdcb.setContent(html_c3bedfd54ab7859cad90cfb7302f3b8d);
+            
+        
+
+        marker_a5bc64b0d179d6e18123fb14cde6175a.bindPopup(popup_71a5039ab03ae3af34c859d78537fdcb)
+        ;
+
+        
+    
+    
+                marker_a5bc64b0d179d6e18123fb14cde6175a.setIcon(icon_ad24b5ba40bab03afd8f30b1c097b19a);
+            
+    
+            var marker_022843ef72baedb853803b8e5baaa684 = L.marker(
+                [-16.394328, -71.5122065],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_06604e47dadd8044249c1ef804628059 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf90c9dcf57888af873a764697eebc89 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_46e4036d23381d6de29e26f8c4f23ea9 = $(`<div id="html_46e4036d23381d6de29e26f8c4f23ea9" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             ENCISO CHIRINOS MARIA REGINA                         </div>                          <div><b>Código:</b> C001445383</div>                         <div><b>Dirección:</b> LA ALAMEDA DE SALAVERRY MZA. B LOTE. 1 Arequipa-Arequipa-Miraflores</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 2409599</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.394328,-71.5122065"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.394328,-71.5122065&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C001445383"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_cf90c9dcf57888af873a764697eebc89.setContent(html_46e4036d23381d6de29e26f8c4f23ea9);
+            
+        
+
+        marker_022843ef72baedb853803b8e5baaa684.bindPopup(popup_cf90c9dcf57888af873a764697eebc89)
+        ;
+
+        
+    
+    
+                marker_022843ef72baedb853803b8e5baaa684.setIcon(icon_06604e47dadd8044249c1ef804628059);
+            
+    
+            var marker_650b416745eecb7b42c46950de136fa7 = L.marker(
+                [-16.3966544, -71.508145],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_acfb343ce740bbc368923689ee4367c7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9c8ef0775226b76ef5368c443c217689 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8d9c5ce9e55f9a7035e556a78129321d = $(`<div id="html_8d9c5ce9e55f9a7035e556a78129321d" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             FUENTES TURPO ROSA GLADYS                         </div>                          <div><b>Código:</b> C004196770</div>                         <div><b>Dirección:</b> Mno Bustamante MZA  A lte 8</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 29384077</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.3966544,-71.508145"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.3966544,-71.508145&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004196770"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_9c8ef0775226b76ef5368c443c217689.setContent(html_8d9c5ce9e55f9a7035e556a78129321d);
+            
+        
+
+        marker_650b416745eecb7b42c46950de136fa7.bindPopup(popup_9c8ef0775226b76ef5368c443c217689)
+        ;
+
+        
+    
+    
+                marker_650b416745eecb7b42c46950de136fa7.setIcon(icon_acfb343ce740bbc368923689ee4367c7);
+            
+    
+            var marker_8bf8a5f12f17ee2ef667fa0382ea475f = L.marker(
+                [-16.4016086, -71.5161822],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_647b195252b4ddd41838339378ea48d8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ef4fdd4726018d56bda46aaee8efd521 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9c76c635e16b41f45e4730fb11aa2575 = $(`<div id="html_9c76c635e16b41f45e4730fb11aa2575" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             GARCIA APAZA ESPERANZA                         </div>                          <div><b>Código:</b> C004102640</div>                         <div><b>Dirección:</b> Feria  Altiplano  pasadiso  5 puesto  64 Miraflores</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 41228977</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4016086,-71.5161822"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4016086,-71.5161822&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004102640"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_ef4fdd4726018d56bda46aaee8efd521.setContent(html_9c76c635e16b41f45e4730fb11aa2575);
+            
+        
+
+        marker_8bf8a5f12f17ee2ef667fa0382ea475f.bindPopup(popup_ef4fdd4726018d56bda46aaee8efd521)
+        ;
+
+        
+    
+    
+                marker_8bf8a5f12f17ee2ef667fa0382ea475f.setIcon(icon_647b195252b4ddd41838339378ea48d8);
+            
+    
+            var marker_a43e846d37cf7eb3519991c1c5495373 = L.marker(
+                [-16.402, -71.51508],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_d337450178c5e3c0e3cbc167f09c9d03 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_03036c69bb1aa29334be19199589331e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e7dd6243aa03628dc036edf6ab668210 = $(`<div id="html_e7dd6243aa03628dc036edf6ab668210" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             HALLASI INCAHUANACO EDISON WILBER                         </div>                          <div><b>Código:</b> C004216922</div>                         <div><b>Dirección:</b> Feria Altiplano Pasadiso 25 puesto 43</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 60470770</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.402,-71.51508"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.402,-71.51508&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004216922"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_03036c69bb1aa29334be19199589331e.setContent(html_e7dd6243aa03628dc036edf6ab668210);
+            
+        
+
+        marker_a43e846d37cf7eb3519991c1c5495373.bindPopup(popup_03036c69bb1aa29334be19199589331e)
+        ;
+
+        
+    
+    
+                marker_a43e846d37cf7eb3519991c1c5495373.setIcon(icon_d337450178c5e3c0e3cbc167f09c9d03);
+            
+    
+            var marker_4bf75e6e7811640769040ccd9d53e293 = L.marker(
+                [-16.4012127, -71.5159609],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_ca97c3bfdf50e11b383631b286192708 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_867d4caca7e11fca5cab77024b472d4d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_62a5bd1d3fbc04655ba793a64775fef3 = $(`<div id="html_62a5bd1d3fbc04655ba793a64775fef3" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             HERRERA PINTO MARIA LOURDES                         </div>                          <div><b>Código:</b> C001402176</div>                         <div><b>Dirección:</b> AV. ELIAS AGUIRRE URB. FERIA ALTIPLANO PSTO. 7 Arequipa-Arequipa-Miraflores</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 30675496</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4012127,-71.5159609"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4012127,-71.5159609&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C001402176"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_867d4caca7e11fca5cab77024b472d4d.setContent(html_62a5bd1d3fbc04655ba793a64775fef3);
+            
+        
+
+        marker_4bf75e6e7811640769040ccd9d53e293.bindPopup(popup_867d4caca7e11fca5cab77024b472d4d)
+        ;
+
+        
+    
+    
+                marker_4bf75e6e7811640769040ccd9d53e293.setIcon(icon_ca97c3bfdf50e11b383631b286192708);
+            
+    
+            var marker_43e770c10c40bfbd7027005095a94118 = L.marker(
+                [-16.4016057, -71.5160994],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_15608eb8cfbe4af1d9f2a2b2d0ce83f6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5ce547fb09a17884fd5290988ed6b797 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2a811a260a65d9353f3c8f3d7d7f5024 = $(`<div id="html_2a811a260a65d9353f3c8f3d7d7f5024" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             HERRERA VARGAS HILDA ALEJANDRINA                         </div>                          <div><b>Código:</b> C004153232</div>                         <div><b>Dirección:</b> Feria Altiplano Pasadiso 4 puesto 26 Miraflores</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 29712690</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4016057,-71.5160994"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4016057,-71.5160994&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004153232"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_5ce547fb09a17884fd5290988ed6b797.setContent(html_2a811a260a65d9353f3c8f3d7d7f5024);
+            
+        
+
+        marker_43e770c10c40bfbd7027005095a94118.bindPopup(popup_5ce547fb09a17884fd5290988ed6b797)
+        ;
+
+        
+    
+    
+                marker_43e770c10c40bfbd7027005095a94118.setIcon(icon_15608eb8cfbe4af1d9f2a2b2d0ce83f6);
+            
+    
+            var marker_1aeca72974e2b7bc86d0f1f13b95529e = L.marker(
+                [-16.401853, -71.5151402],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_6179c4a08bc51cd6c64c90c06b7dcf77 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_806fc1decac9ca31c2ce636ebac8513a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5fedff8032de78ca1154ba455e1632b8 = $(`<div id="html_5fedff8032de78ca1154ba455e1632b8" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             HUICHE CONDORI MILANIA OBDULIA                         </div>                          <div><b>Código:</b> C001047484</div>                         <div><b>Dirección:</b> AV. AVE ELIAS AGUIRRE P15 URB. FERIA ALTIPLANO Arequipa-Arequipa-Miraflores</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 29545474</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.401853,-71.5151402"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.401853,-71.5151402&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C001047484"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_806fc1decac9ca31c2ce636ebac8513a.setContent(html_5fedff8032de78ca1154ba455e1632b8);
+            
+        
+
+        marker_1aeca72974e2b7bc86d0f1f13b95529e.bindPopup(popup_806fc1decac9ca31c2ce636ebac8513a)
+        ;
+
+        
+    
+    
+                marker_1aeca72974e2b7bc86d0f1f13b95529e.setIcon(icon_6179c4a08bc51cd6c64c90c06b7dcf77);
+            
+    
+            var marker_2156fc8328b7ab3b9bd4e5755574e943 = L.marker(
+                [-16.40157, -71.51629],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_7fc5c869b6914091895b8a6dcf03146d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_33838abdc024f263425d171b9f1875a3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5bec30a147a597a120f4d03b37bfb555 = $(`<div id="html_5bec30a147a597a120f4d03b37bfb555" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             LAURA LAURA GONZALO ANDRES                         </div>                          <div><b>Código:</b> C004267318</div>                         <div><b>Dirección:</b> Feria Altiplano Pasadiso  1 Puesto 9</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 40439405</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.40157,-71.51629"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.40157,-71.51629&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004267318"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_33838abdc024f263425d171b9f1875a3.setContent(html_5bec30a147a597a120f4d03b37bfb555);
+            
+        
+
+        marker_2156fc8328b7ab3b9bd4e5755574e943.bindPopup(popup_33838abdc024f263425d171b9f1875a3)
+        ;
+
+        
+    
+    
+                marker_2156fc8328b7ab3b9bd4e5755574e943.setIcon(icon_7fc5c869b6914091895b8a6dcf03146d);
+            
+    
+            var marker_fd01fd0da1eda4a771dc335125efe173 = L.marker(
+                [-16.4008833, -71.5062778],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_e9b19e5d6e9e95ad25d70f59eda11b60 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4351352234ba931ee42cc967f5ae087b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9e4e664e814b374e672c343570afec4b = $(`<div id="html_9e4e664e814b374e672c343570afec4b" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             LOPEZ CONDORI JUAN                         </div>                          <div><b>Código:</b> C001048150</div>                         <div><b>Dirección:</b> AV. AMERICA NRO. 520 MZA. 100 URB. MNO MELGAR Arequipa-Arequipa-Maríano Melgar</div>                         <div><b>Tipo documento:</b> RUC</div>                         <div><b>Documento:</b> 10293730259</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4008833,-71.5062778"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4008833,-71.5062778&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C001048150"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_4351352234ba931ee42cc967f5ae087b.setContent(html_9e4e664e814b374e672c343570afec4b);
+            
+        
+
+        marker_fd01fd0da1eda4a771dc335125efe173.bindPopup(popup_4351352234ba931ee42cc967f5ae087b)
+        ;
+
+        
+    
+    
+                marker_fd01fd0da1eda4a771dc335125efe173.setIcon(icon_e9b19e5d6e9e95ad25d70f59eda11b60);
+            
+    
+            var marker_86f14a03c5742ca8f713a81772da93af = L.marker(
+                [-16.3968551, -71.5071881],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_a1b295098680f92eb0a889158de2d208 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf3ffba779e150e9cda0bee50c3a96b1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_82cbc448144a547a9fb83a8ba5bd1a5c = $(`<div id="html_82cbc448144a547a9fb83a8ba5bd1a5c" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             LUQUE ORIHUELA JULVER ANTONIO                         </div>                          <div><b>Código:</b> C004047572</div>                         <div><b>Dirección:</b> Calle  Rosaspata  109</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 29646466</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.3968551,-71.5071881"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.3968551,-71.5071881&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004047572"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_cf3ffba779e150e9cda0bee50c3a96b1.setContent(html_82cbc448144a547a9fb83a8ba5bd1a5c);
+            
+        
+
+        marker_86f14a03c5742ca8f713a81772da93af.bindPopup(popup_cf3ffba779e150e9cda0bee50c3a96b1)
+        ;
+
+        
+    
+    
+                marker_86f14a03c5742ca8f713a81772da93af.setIcon(icon_a1b295098680f92eb0a889158de2d208);
+            
+    
+            var marker_d65a50323239254a42748a7e2a7fe106 = L.marker(
+                [-16.401314, -71.5159492],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_73f4fad5f354c0eb80a67d60f7c2a2b2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4227fddfa798acc4e97d1ceb4a9cdd3a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6d87af204a8b2c59bc6dbe9c9a97d48e = $(`<div id="html_6d87af204a8b2c59bc6dbe9c9a97d48e" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             MACHACA PINTO ANGELICA                         </div>                          <div><b>Código:</b> C004097071</div>                         <div><b>Dirección:</b> Feria  Altoplano  Pasadiso  5 puesto 49 Miraflores</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 29649895</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.401314,-71.5159492"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.401314,-71.5159492&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004097071"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_4227fddfa798acc4e97d1ceb4a9cdd3a.setContent(html_6d87af204a8b2c59bc6dbe9c9a97d48e);
+            
+        
+
+        marker_d65a50323239254a42748a7e2a7fe106.bindPopup(popup_4227fddfa798acc4e97d1ceb4a9cdd3a)
+        ;
+
+        
+    
+    
+                marker_d65a50323239254a42748a7e2a7fe106.setIcon(icon_73f4fad5f354c0eb80a67d60f7c2a2b2);
+            
+    
+            var marker_b12d26ae69a721f012ac34985ec74391 = L.marker(
+                [-16.4021653, -71.5152924],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_cedb2b8595f02579c5c43586788c0e9b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0407e8c9690b02e12a693292c168a9b7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_de7f331410296c7d7cb9bfc2409611d3 = $(`<div id="html_de7f331410296c7d7cb9bfc2409611d3" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             MAMANI CONDORI ROSMERY JUSTINA                         </div>                          <div><b>Código:</b> C001035558</div>                         <div><b>Dirección:</b> AV. AVE ELIAS AGUIRRE P52 MZA. MAZAA610 URB. FERIA DEL ALLTIPLANO Arequipa-Arequipa-Miraflores</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 42012606</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4021653,-71.5152924"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4021653,-71.5152924&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C001035558"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_0407e8c9690b02e12a693292c168a9b7.setContent(html_de7f331410296c7d7cb9bfc2409611d3);
+            
+        
+
+        marker_b12d26ae69a721f012ac34985ec74391.bindPopup(popup_0407e8c9690b02e12a693292c168a9b7)
+        ;
+
+        
+    
+    
+                marker_b12d26ae69a721f012ac34985ec74391.setIcon(icon_cedb2b8595f02579c5c43586788c0e9b);
+            
+    
+            var marker_5e543f649def71c0220e0ccc7b4cbf8f = L.marker(
+                [-16.4017179, -71.515167],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_b79bfa2ae35a5ec2ac176c840b4cf5de = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8a413db9251cf31c5bb7fa3903c54dff = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_57993dceac67505a3069371e6729f4f5 = $(`<div id="html_57993dceac67505a3069371e6729f4f5" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             MEDINA MAMANI ELIZABETH VILMA                         </div>                          <div><b>Código:</b> C004044446</div>                         <div><b>Dirección:</b> Feria altiplano psje 20 Pto 19</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 44966756</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4017179,-71.515167"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4017179,-71.515167&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004044446"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_8a413db9251cf31c5bb7fa3903c54dff.setContent(html_57993dceac67505a3069371e6729f4f5);
+            
+        
+
+        marker_5e543f649def71c0220e0ccc7b4cbf8f.bindPopup(popup_8a413db9251cf31c5bb7fa3903c54dff)
+        ;
+
+        
+    
+    
+                marker_5e543f649def71c0220e0ccc7b4cbf8f.setIcon(icon_b79bfa2ae35a5ec2ac176c840b4cf5de);
+            
+    
+            var marker_b7d80640371d15a7a5066e6a4262468a = L.marker(
+                [-16.4019589, -71.515461],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_7b905a33c1b6e8a789b838b68fbe9f16 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_14b24cd938c9d6570de9d82d7a3cf049 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_75402b60e1b27af6667bd80dbea72eae = $(`<div id="html_75402b60e1b27af6667bd80dbea72eae" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             PARQUI CAHUINA FILOMENA                         </div>                          <div><b>Código:</b> C001041745</div>                         <div><b>Dirección:</b> JR. CAL ELIAS AGUIRRE NS/N MZA. MAZAA610 URB. FERIA DEL ALTIPLANO Arequipa-Arequipa-Miraflores</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 29439011</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4019589,-71.515461"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4019589,-71.515461&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C001041745"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_14b24cd938c9d6570de9d82d7a3cf049.setContent(html_75402b60e1b27af6667bd80dbea72eae);
+            
+        
+
+        marker_b7d80640371d15a7a5066e6a4262468a.bindPopup(popup_14b24cd938c9d6570de9d82d7a3cf049)
+        ;
+
+        
+    
+    
+                marker_b7d80640371d15a7a5066e6a4262468a.setIcon(icon_7b905a33c1b6e8a789b838b68fbe9f16);
+            
+    
+            var marker_2d46d25b0d053893432ca6ebb7d25aca = L.marker(
+                [-16.4018855, -71.5151422],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_be5e7566713d3c4bcb1fb791a08c8404 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f3b7fa030d7d8c680b360c7d427356da = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_766486135b751db2e5f00a1594d91700 = $(`<div id="html_766486135b751db2e5f00a1594d91700" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             QUISPE PERALTA CARMEN                         </div>                          <div><b>Código:</b> C001347817</div>                         <div><b>Dirección:</b> AV. ELIAS AGUIRRE URB. FERIA ALTIPLANO PSTO. 15 Arequipa-Arequipa-Miraflores</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 2294696</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4018855,-71.5151422"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4018855,-71.5151422&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C001347817"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_f3b7fa030d7d8c680b360c7d427356da.setContent(html_766486135b751db2e5f00a1594d91700);
+            
+        
+
+        marker_2d46d25b0d053893432ca6ebb7d25aca.bindPopup(popup_f3b7fa030d7d8c680b360c7d427356da)
+        ;
+
+        
+    
+    
+                marker_2d46d25b0d053893432ca6ebb7d25aca.setIcon(icon_be5e7566713d3c4bcb1fb791a08c8404);
+            
+    
+            var marker_8a7e59c04d4332cfcda25a34c45c84d5 = L.marker(
+                [-16.4011744, -71.5159391],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_56512ff963862637dd4063ebf6b202f6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0610d347c853b5c38da044407ffc93ce = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_795fd45d78eff2f98bc4f22aab349829 = $(`<div id="html_795fd45d78eff2f98bc4f22aab349829" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             RAMIREZ QUISPE LOURDES JACKELINE                         </div>                          <div><b>Código:</b> C004216932</div>                         <div><b>Dirección:</b> Feria Altiplano Pasadiso 4 Puesto 13</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 29590362</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.4011744,-71.5159391"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.4011744,-71.5159391&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004216932"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_0610d347c853b5c38da044407ffc93ce.setContent(html_795fd45d78eff2f98bc4f22aab349829);
+            
+        
+
+        marker_8a7e59c04d4332cfcda25a34c45c84d5.bindPopup(popup_0610d347c853b5c38da044407ffc93ce)
+        ;
+
+        
+    
+    
+                marker_8a7e59c04d4332cfcda25a34c45c84d5.setIcon(icon_56512ff963862637dd4063ebf6b202f6);
+            
+    
+            var marker_9e9c1fbd22eb199279b88b725e31028e = L.marker(
+                [-16.40131, -71.51619],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_2175b1843dd10005d935baf779da5e8d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_19b538d201ca707ecc85161ca7ca0003 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_515be2337448615a923664133a3133d5 = $(`<div id="html_515be2337448615a923664133a3133d5" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             SALDIVAR VASQUEZ BETY MARTHA                         </div>                          <div><b>Código:</b> C004239008</div>                         <div><b>Dirección:</b> Feria Altiplano Pasadiso 1 Puesto 11</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 46034459</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.40131,-71.51619"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.40131,-71.51619&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004239008"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_19b538d201ca707ecc85161ca7ca0003.setContent(html_515be2337448615a923664133a3133d5);
+            
+        
+
+        marker_9e9c1fbd22eb199279b88b725e31028e.bindPopup(popup_19b538d201ca707ecc85161ca7ca0003)
+        ;
+
+        
+    
+    
+                marker_9e9c1fbd22eb199279b88b725e31028e.setIcon(icon_2175b1843dd10005d935baf779da5e8d);
+            
+    
+            var marker_e35c273cb006e88e13f3e4741033d513 = L.marker(
+                [-16.40148, -71.51458],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_525466ca937ee7c384ba8c83625d5018 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_61d45f4c30052c17cf9ded27a9730e60 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_40db4c15cd8a63b0f21a316a11c503c1 = $(`<div id="html_40db4c15cd8a63b0f21a316a11c503c1" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             TICONA INCACUTIPA YESSICA MAGDALINA                         </div>                          <div><b>Código:</b> C004264213</div>                         <div><b>Dirección:</b> MCD Alto Andino  Tienda 2</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 75425056</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.40148,-71.51458"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.40148,-71.51458&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004264213"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_61d45f4c30052c17cf9ded27a9730e60.setContent(html_40db4c15cd8a63b0f21a316a11c503c1);
+            
+        
+
+        marker_e35c273cb006e88e13f3e4741033d513.bindPopup(popup_61d45f4c30052c17cf9ded27a9730e60)
+        ;
+
+        
+    
+    
+                marker_e35c273cb006e88e13f3e4741033d513.setIcon(icon_525466ca937ee7c384ba8c83625d5018);
+            
+    
+            var marker_64c88c9e3b2fff0d4b97efe76737dc4b = L.marker(
+                [-16.401584, -71.512228],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_f173bb970969d580def58e5c2278baf9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_016c35c9cbbd33c39f865ad299903904 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_eaf02891746422eeac49aa383eb306ba = $(`<div id="html_eaf02891746422eeac49aa383eb306ba" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             TORRES CATACORA MARIA ELIZABETH                         </div>                          <div><b>Código:</b> C004255537</div>                         <div><b>Dirección:</b> Calle Juan Manuel Polar 110 Urb. San Lorenzo</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 29369055</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.401584,-71.512228"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.401584,-71.512228&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004255537"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_016c35c9cbbd33c39f865ad299903904.setContent(html_eaf02891746422eeac49aa383eb306ba);
+            
+        
+
+        marker_64c88c9e3b2fff0d4b97efe76737dc4b.bindPopup(popup_016c35c9cbbd33c39f865ad299903904)
+        ;
+
+        
+    
+    
+                marker_64c88c9e3b2fff0d4b97efe76737dc4b.setIcon(icon_f173bb970969d580def58e5c2278baf9);
+            
+    
+            var marker_a53a0f4f91dd85ed79b6379696f0afdd = L.marker(
+                [-16.400894, -71.505301],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_1aeaaedb64f57518f48e69d521b956c0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4efbf8d1e8da6639e0edd785df5765e8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f9972a8b73007773300e1b3b391c1796 = $(`<div id="html_f9972a8b73007773300e1b3b391c1796" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             VILCAHUAMAN TACO MERY                         </div>                          <div><b>Código:</b> C004255525</div>                         <div><b>Dirección:</b> Av. Simón Bolívar 1506</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 42513591</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.400894,-71.505301"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.400894,-71.505301&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004255525"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_4efbf8d1e8da6639e0edd785df5765e8.setContent(html_f9972a8b73007773300e1b3b391c1796);
+            
+        
+
+        marker_a53a0f4f91dd85ed79b6379696f0afdd.bindPopup(popup_4efbf8d1e8da6639e0edd785df5765e8)
+        ;
+
+        
+    
+    
+                marker_a53a0f4f91dd85ed79b6379696f0afdd.setIcon(icon_1aeaaedb64f57518f48e69d521b956c0);
+            
+    
+            var marker_edf54e18e5e6c11fee9244692364f1fb = L.marker(
+                [-16.3984739, -71.5081258],
+                {
+}
+            ).addTo(map_2b165eb2cd3bc5a4d5f55739ec26ab15);
+        
+    
+            var icon_a214349d7900cc289ffa25505edeeb64 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_525012d89398dd4df6743cbb4b2418af = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_bc81b46952bf2b76aaf6c1a93c8ce752 = $(`<div id="html_bc81b46952bf2b76aaf6c1a93c8ce752" style="width: 100.0%; height: 100.0%;">                     <div style="font-family:Arial,sans-serif; font-size:13px; line-height:1.45; min-width:240px;">                         <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">                             VILCAPAZA FLORES CARMEN ROSA                         </div>                          <div><b>Código:</b> C004049529</div>                         <div><b>Dirección:</b> Calle  America  200</div>                         <div><b>Tipo documento:</b> DNI</div>                         <div><b>Documento:</b> 29381673</div>                          <div style="display:flex; gap:8px; margin-top:10px;">                             <a href="https://www.google.com/maps/search/?api=1&query=-16.3984739,-71.5081258"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#eef4ff;                                     color:#1d4ed8;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Maps                             </a>                              <a href="https://waze.com/ul?ll=-16.3984739,-71.5081258&navigate=yes"                              target="_blank"                              rel="noopener noreferrer"                             style="                                     background:#ecfeff;                                     color:#0891b2;                                     padding:7px 10px;                                     border-radius:8px;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                             ">                             Waze                             </a>                             <button                                 onclick='window.parent.postMessage({"tipo":"abrir-detalle-cliente","codigo":"C004049529"}, "*")'                                 style="                                     background:#fff1f2;                                     color:#ee1c25;                                     padding:7px 10px;                                     border-radius:8px;                                     border:none;                                     text-decoration:none;                                     font-weight:bold;                                     display:inline-block;                                     cursor:pointer;                                 ">                                 Info                             </button>                         </div>                     </div>                     </div>`)[0];
+                popup_525012d89398dd4df6743cbb4b2418af.setContent(html_bc81b46952bf2b76aaf6c1a93c8ce752);
+            
+        
+
+        marker_edf54e18e5e6c11fee9244692364f1fb.bindPopup(popup_525012d89398dd4df6743cbb4b2418af)
+        ;
+
+        
+    
+    
+                marker_edf54e18e5e6c11fee9244692364f1fb.setIcon(icon_a214349d7900cc289ffa25505edeeb64);
+            
+</script>
+</html>
